@@ -1,19 +1,40 @@
 # go-q4c - queries for collections in go
 
+## Select from a slice
+
+Install with `go get github.com/cbuschka/go-q4c` in a Go module. This example filters people by ID and prints `Jane`. `ToSlice` returns both the selected values and an error.
+
 ```go
+package main
+
+import (
+	"fmt"
+	"log"
+
+	"github.com/cbuschka/go-q4c"
+)
+
 type Person struct {
-    Id   int
-    Name string
+	ID   int
+	Name string
 }
 
-persons := []Person{
-    {Id: 1, Name: "Jane"},
-    {Id: 2, Name: "Tarzan"},
-}
+func main() {
+	people := []Person{
+		{ID: 1, Name: "Jane"},
+		{ID: 2, Name: "Tarzan"},
+	}
 
-selected = SelectFrom(persons).
-	Where(func(p Person) bool {return p.Id == 1}).
-	ToSlice()
+	selected, err := q4c.SelectFrom(people).
+		Where(func(p Person) bool { return p.ID == 1 }).
+		ToSlice()
+	if err != nil {
+		log.Fatal(err)
+	}
+	for _, person := range selected {
+		fmt.Println(person.Name)
+	}
+}
 ```
 
 ## License
